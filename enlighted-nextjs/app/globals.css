@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-light: #F8FAFC;
+    --color-bg-soft: #F1F5F9;
+    --color-dark-section: #020617;
+    --color-text-primary: #0B0F19;
+    --color-text-secondary: #64748B;
+    --color-text-muted: #94A3B8;
+    --color-text-on-dark: #E2E8F0;
+  }
+
+  .dark {
+    --color-bg-light: #0F172A;
+    --color-bg-soft: #1E293B;
+    --color-dark-section: #020617;
+    --color-text-primary: #F1F5F9;
+    --color-text-secondary: #94A3B8;
+    --color-text-muted: #64748B;
+    --color-text-on-dark: #E2E8F0;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F8FAFC;
+  color: #0B0F19;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background: #0F172A;
+  color: #F1F5F9;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #2563EB, #14B8A6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(90deg, #2563EB, #14B8A6);
+}
+
+.gradient-bg-secondary {
+  background: linear-gradient(90deg, #22D3EE, #6366F1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card-dark {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.smooth-transition {
+  transition: all 0.2s ease-out;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent content overlap */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure proper spacing between sections */
+section + section {
+  margin-top: 0;
+}
+
+/* Fix image container overflow */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive text sizing */
+@media (max-width: 768px) {
+  h1 {
+    font-size: clamp(2rem, 8vw, 4rem);
+  }
+  
+  h2 {
+    font-size: clamp(1.75rem, 6vw, 3rem);
+  }
+  
+  h3 {
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+  }
+}
+
+/* Fix floating nav z-index */
+nav[class*="fixed"] {
+  z-index: 100;
+}
+
+/* Ensure cards don't overlap */
+.glass-card,
+.glass-card-dark {
+  position: relative;
+  z-index: 2;
+}
