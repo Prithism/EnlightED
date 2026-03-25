@@ -27,8 +27,6 @@ Enlighted is a modern, AI-powered education platform designed to transform the l
 
 ### Installation
 
-#### Next.js Version (Recommended)
-
 ```bash
 cd enlighted-nextjs
 npm install
@@ -37,21 +35,11 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-#### React Version (Create React App)
-
-```bash
-cd enlighted
-npm install
-npm start
-```
-
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
 ## 📁 Project Structure
 
 ```
 EnlightED/
-├── enlighted-nextjs/          # Next.js implementation (recommended)
+├── enlighted-nextjs/          # Next.js application
 │   ├── app/                   # Next.js app directory
 │   │   ├── globals.css       # Global styles with dark mode
 │   │   ├── layout.js         # Root layout with theme provider
@@ -64,12 +52,9 @@ EnlightED/
 │   ├── contexts/             # React contexts
 │   │   └── ThemeContext.js   # Theme management
 │   └── public/               # Static assets
-├── enlighted/                # React (CRA) implementation
-│   ├── src/
-│   │   ├── components/       # React components
-│   │   └── ...
-│   └── public/
-└── requirements.txt          # Project requirements
+├── DEPLOYMENT.md             # Deployment guide
+├── requirements.txt          # Project requirements
+└── README.md                 # This file
 ```
 
 ## 🎨 Key Components
@@ -113,21 +98,11 @@ See [DARK_MODE.md](enlighted-nextjs/DARK_MODE.md) for detailed documentation.
 
 ## 📦 Available Scripts
 
-### Next.js Version
-
 ```bash
 npm run dev      # Start development server
 npm run build    # Build for production
 npm run start    # Start production server
 npm run lint     # Run ESLint
-```
-
-### React Version
-
-```bash
-npm start        # Start development server
-npm run build    # Build for production
-npm test         # Run tests
 ```
 
 ## 🚀 Deployment
